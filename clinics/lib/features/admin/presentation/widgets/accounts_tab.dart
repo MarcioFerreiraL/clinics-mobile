@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/user_avatar.dart';
 import '../../data/admin_repository.dart';
+import '../new_clinic_screen.dart';
 import 'admin_widgets.dart';
 
 /// Lista de contas internas com cargo e clínica; gestor com permissão troca o cargo.
@@ -30,6 +31,16 @@ class AccountsTab extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const AdminTitle('Gerir', 'Contas'),
+            if (canManage) ...[
+              ElevatedButton.icon(
+                icon: const Icon(Icons.add_business_outlined),
+                label: const Text('Nova clínica e gestor'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<bool>(builder: (_) => const NewClinicScreen()),
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
             AdminCard(
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
               child: Column(

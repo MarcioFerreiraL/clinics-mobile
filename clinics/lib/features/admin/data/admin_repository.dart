@@ -122,6 +122,47 @@ class AdminRepository {
     }
   }
 
+  /// `POST /admin/clinics`: cria a clínica e a conta do gestor na mesma chamada.
+  Future<void> createClinic({
+    required String clinicName,
+    required String address,
+    required String whatsapp,
+    String? neighborhood,
+    String? phone,
+    String? description,
+    required String managerName,
+    required String managerPhone,
+    required String managerEmail,
+    required String managerPassword,
+    required String positionId,
+  }) async {
+    String? blank(String? v) => v == null || v.trim().isEmpty ? null : v.trim();
+    try {
+      await _dio.post(
+        '/admin/clinics',
+        data: {
+          'clinic': {
+            'name': clinicName.trim(),
+            'address': address.trim(),
+            'whatsapp_number': whatsapp,
+            'neighborhood': blank(neighborhood),
+            'phone_number': blank(phone),
+            'description': blank(description),
+          },
+          'manager': {
+            'full_name': managerName.trim(),
+            'phone': managerPhone,
+            'email': managerEmail.trim(),
+            'password': managerPassword,
+            'position_id': positionId,
+          },
+        },
+      );
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
   Future<void> changePosition(
     String userId,
     String positionId, {
