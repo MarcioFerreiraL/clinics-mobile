@@ -70,7 +70,10 @@ class AppDrawer extends ConsumerWidget {
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
-                                user == null ? 'Visitante' : 'Paciente',
+                                user == null
+                                    ? 'Visitante'
+                                    : (ref.watch(accessProvider).value?.position ??
+                                          'Paciente'),
                                 style: theme.textTheme.labelSmall?.copyWith(
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.w600,
