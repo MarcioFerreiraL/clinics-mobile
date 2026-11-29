@@ -1,5 +1,7 @@
 import 'package:clinics/features/admin/data/admin_repository.dart';
 import 'package:clinics/features/myclinic/data/my_clinic_repository.dart';
+import 'package:clinics/features/myexams/data/my_exams_repository.dart';
+import 'package:clinics/features/search/data/search_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -66,5 +68,35 @@ void main() {
     expect(c.name, 'Clínica Santa Maria');
     expect(c.phoneNumber, isNull);
     expect(c.whatsappNumber, '5581988887777');
+  });
+
+  test('oferta gerenciada lê o JSON e assume disponível quando o campo falta', () {
+    final e = ManagedExam.fromJson({
+      'id': 'e1',
+      'exam_type': {'id': 't1', 'name': 'Hemograma', 'category': 'Sangue'},
+      'price': 35,
+      'description': null,
+      'preparation': 'Jejum de 8 horas',
+      'payment_methods': 'Pix',
+    });
+    expect(e.price, 35.0);
+    expect(e.available, isTrue);
+    expect(e.examType.category, 'Sangue');
+  });
+
+  test('clínica da busca por nome lê o JSON snake_case', () {
+    final c = ClinicSearchResult.fromJson({
+      'id': 'c1',
+      'name': 'Clínica Santa Maria',
+      'neighborhood': null,
+      'rating': 4.5,
+      'review_count': 12,
+      'is_verified': true,
+      'open_now': false,
+      'exams_count': 8,
+    });
+    expect(c.rating, 4.5);
+    expect(c.openNow, isFalse);
+    expect(c.examsCount, 8);
   });
 }

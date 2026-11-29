@@ -183,6 +183,17 @@ class AppDrawer extends ConsumerWidget {
                         context.push('/my-clinic');
                       },
                     ),
+                  if ((ref.watch(accessProvider).value?.can('exame.ver') ?? false) &&
+                      !(ref.watch(accessProvider).value?.can('conta.listar') ?? false))
+                    _buildDrawerItem(
+                      context: context,
+                      icon: Icons.biotech_outlined,
+                      title: 'Meus exames',
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/my-exams');
+                      },
+                    ),
                   // Painel admin só para quem tem a permissão (o servidor valida de novo).
                   if (ref.watch(accessProvider).value?.can('conta.listar') ?? false)
                     _buildDrawerItem(

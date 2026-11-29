@@ -13,6 +13,7 @@ import '../../../exam/presentation/open_exam_whatsapp.dart';
 import '../../../settings/data/preferences.dart';
 import '../../data/search_repository.dart';
 import '../../domain/search_filters.dart';
+import '../widgets/clinics_rail.dart';
 import '../widgets/filters_sheet.dart';
 import '../../domain/exam_offer.dart';
 import '../../domain/money.dart';
@@ -168,6 +169,9 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               ),
             ),
           ),
+
+          // Clínicas cujo nome combina com a busca (some quando não há texto ou resultado)
+          ClinicsRail(query: _query.trim()),
 
           // Search Stats and Sort Bar
           Padding(

@@ -91,3 +91,53 @@ final searchResultsProvider = FutureProvider.autoDispose
     .family<Page<ExamOffer>, SearchQuery>(
       (ref, query) => ref.watch(searchRepositoryProvider).search(query),
     );
+
+
+/// Clínica no resultado da busca por nome (`GET /clinics/search`).
+class ClinicSearchResult {
+  final String id;
+  final String name;
+  final String? neighborhood;
+  final double rating;
+  final int reviewCount;
+  final bool isVerified;
+  final bool openNow;
+  final int examsCount;
+
+  const ClinicSearchResult({
+    required this.id,
+    required this.name,
+    this.neighborhood,
+    required this.rating,
+    required this.reviewCount,
+    required this.isVerified,
+    required this.openNow,
+    required this.examsCount,
+  });
+
+  factory ClinicSearchResult.fromJson(Map<String, dynamic> json) =>
+      ClinicSearchResult(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        neighborhood: json['neighborhood'] as String?,
+        rating: (json['rating'] as num).toDouble(),
+        reviewCount: json['review_count'] as int,
+        isVerified: json['is_verified'] as bool,
+        openNow: json['open_now'] as bool,
+        examsCount: (json['exams_count'] as num).toInt(),
+      );
+}
+
+final clinicSearchProvider = FutureProvider.autoDispose
+    .family<List<ClinicSearchResult>, String>((ref, query) async {
+      try {
+        final res = await ref
+            .watch(dioProvider)
+            .get('/clinics/search', queryParameters: {'query': query});
+        return (res.data as List)
+            .map((e) => ClinicSearchResult.fromJson(e as Map<String, dynamic>))
+            .toList();
+      } on DioException catch (e) {
+        throw ApiException.fromDio(e);
+      }
+    });
