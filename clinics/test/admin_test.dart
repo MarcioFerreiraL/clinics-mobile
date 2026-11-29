@@ -1,4 +1,5 @@
 import 'package:clinics/features/admin/data/admin_repository.dart';
+import 'package:clinics/features/myclinic/data/my_clinic_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -50,5 +51,20 @@ void main() {
     });
     expect(a.position, isNull);
     expect(a.phone, '');
+  });
+
+  test('dados da clínica leem o JSON snake_case e aceitam campos opcionais nulos', () {
+    final c = MyClinic.fromJson({
+      'id': 'c1',
+      'name': 'Clínica Santa Maria',
+      'description': null,
+      'address': 'Rua A, 10',
+      'neighborhood': 'Centro',
+      'phone_number': null,
+      'whatsapp_number': '5581988887777',
+    });
+    expect(c.name, 'Clínica Santa Maria');
+    expect(c.phoneNumber, isNull);
+    expect(c.whatsappNumber, '5581988887777');
   });
 }

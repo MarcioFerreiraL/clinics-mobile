@@ -171,6 +171,18 @@ class AppDrawer extends ConsumerWidget {
                         context.push('/access');
                       },
                     ),
+                  // Gestor e atendente (lotados numa clínica) veem os dados dela; editar depende de clinica.editar.
+                  if ((ref.watch(accessProvider).value?.can('clinica.ver') ?? false) &&
+                      !(ref.watch(accessProvider).value?.can('conta.listar') ?? false))
+                    _buildDrawerItem(
+                      context: context,
+                      icon: Icons.storefront_outlined,
+                      title: 'Minha clínica',
+                      onTap: () {
+                        Navigator.pop(context);
+                        context.push('/my-clinic');
+                      },
+                    ),
                   // Painel admin só para quem tem a permissão (o servidor valida de novo).
                   if (ref.watch(accessProvider).value?.can('conta.listar') ?? false)
                     _buildDrawerItem(
