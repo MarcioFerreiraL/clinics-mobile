@@ -1,143 +1,176 @@
-# Clinics Mobile
+# Clinics
 
-Aplicativo móvel para comparação de preços de exames médicos e consultas em clínicas e laboratórios de Surubim, Pernambuco, com agendamento direto pelo WhatsApp.
+Aplicativo móvel que compara preços de exames e consultas em clínicas de **Surubim-PE** e leva o paciente ao WhatsApp da clínica com a mensagem pronta.
 
----
+Projeto da disciplina **Programação para Dispositivos Móveis**.
 
-## Integrantes do Projeto
+## Integrantes
 
 - Márcio Ferreira Lima
 - Lucas Nascimento Barros
 
-> Projeto desenvolvido por **MárcioDev e Lucas**. Identidade visual em [`docs/IDENTIDADE_VISUAL.md`](docs/IDENTIDADE_VISUAL.md).
+## O problema
 
----
+Em cidades pequenas, saber quanto cada clínica cobra por um exame exige ligar ou ir de uma em uma. O Clinics reúne os preços em um só lugar. O app não agenda nem cobra: ele aproxima o paciente da clínica.
 
-## Prototipação
+## Links
 
-O protótipo navegável de alta fidelidade das interfaces foi concebido no Google Stitch e serviu como base visual e de fluxo para a implementação no Flutter.
+| O quê | Onde |
+|---|---|
+| APK assinado (Android) | [Release app-latest](https://github.com/MarcioFerreiraL/clinics-mobile/releases/tag/app-latest) |
+| Documentação da API (Swagger) | https://clinics.marciodev.com/swagger-ui/index.html |
+| Back-end | [clinics-backend](https://github.com/MarcioFerreiraL/clinics-backend) |
+| Protótipo | [Google Stitch](https://stitch.withgoogle.com/preview/7892859562446275708?node-id=7bfe8cef52094b30b5569ae58ea2e7c9) |
 
-- Link do protótipo no Stitch: [Visualizar no Google Stitch](https://stitch.withgoogle.com/preview/7892859562446275708?node-id=7bfe8cef52094b30b5569ae58ea2e7c9)
+## Funcionalidades
 
----
+**Visitante**
+- Buscar exames pelo nome ou por categoria (Sangue, Raio-X, Consultas, Cardio e Ultrassom)
+- Filtrar por bairro, preço e nota, e ordenar os resultados
+- Buscar clínicas pelo nome
+- Ver preparo, formas de pagamento, histórico de preço e a ficha da clínica
+- Chamar a clínica no WhatsApp
 
-## Galeria de Interfaces
+**Paciente**
+- Cadastro com aceite dos termos (LGPD), login e recuperação de senha
+- Favoritar exames e avaliar clínicas
+- Editar perfil, foto e senha
+- Exportar os próprios dados e excluir a conta
 
-Abaixo estão as interfaces construídas e funcionais da aplicação, seguindo a identidade visual estabelecida no protótipo.
+**Equipe da clínica e administrador (RBAC)**
+- Minha clínica: ver e editar os dados da clínica
+- Meus exames: cadastrar e editar ofertas e preços
+- Minhas permissões: o que o cargo da conta pode fazer
+- Painel Admin: visão geral, contas, permissões e cadastro de clínica com gestor
 
-| Login e Cadastro | Início e Busca Centralizada | Menu Lateral |
+## Recursos do dispositivo
+
+| Recurso | Uso no app | Pacote |
+|---|---|---|
+| Câmera e galeria | Foto de perfil | `image_picker` |
+| Microfone | Busca por voz | `speech_to_text` |
+| Notificações locais | Lembrete de preparo do exame (Android) | `flutter_local_notifications` |
+| Biometria | Entrar com digital ou senha do aparelho | `local_auth` |
+
+## Protótipo das telas
+
+| Login e cadastro | Início e busca | Menu lateral |
 | :---: | :---: | :---: |
-| <img src="docs/prototype/pages/1._login_cadastro_onboarding/screen.png" width="240" alt="Login e Cadastro" /> | <img src="docs/prototype/pages/2._in_cio_busca_centralizada/screen.png" width="240" alt="Início e Busca" /> | <img src="docs/prototype/pages/3._menu_lateral_drawer/screen.png" width="240" alt="Menu Lateral" /> |
+| <img src="docs/prototype/pages/1._login_cadastro_onboarding/screen.png" width="240" alt="Login e cadastro" /> | <img src="docs/prototype/pages/2._in_cio_busca_centralizada/screen.png" width="240" alt="Início e busca" /> | <img src="docs/prototype/pages/3._menu_lateral_drawer/screen.png" width="240" alt="Menu lateral" /> |
 
-| Resultados e Comparação | Detalhes do Exame | Ficha da Clínica |
+| Resultados | Detalhes do exame | Ficha da clínica |
 | :---: | :---: | :---: |
-| <img src="docs/prototype/pages/4._resultados_de_busca_compara_o/screen.png" width="240" alt="Comparação de Preços" /> | <img src="docs/prototype/pages/5._detalhes_do_exame/screen.png" width="240" alt="Detalhes do Exame" /> | <img src="docs/prototype/pages/9._perfil_p_blico_da_cl_nica/screen.png" width="240" alt="Ficha da Clínica" /> |
+| <img src="docs/prototype/pages/4._resultados_de_busca_compara_o/screen.png" width="240" alt="Resultados" /> | <img src="docs/prototype/pages/5._detalhes_do_exame/screen.png" width="240" alt="Detalhes do exame" /> | <img src="docs/prototype/pages/9._perfil_p_blico_da_cl_nica/screen.png" width="240" alt="Ficha da clínica" /> |
 
-| Perfil do Usuário |
-| :---: |
-| <img src="docs/prototype/pages/6._perfil_do_usu_rio/screen.png" width="240" alt="Perfil do Usuário" /> |
+| Perfil | Painel da clínica | Gestão de exames |
+| :---: | :---: | :---: |
+| <img src="docs/prototype/pages/6._perfil_do_usu_rio/screen.png" width="240" alt="Perfil" /> | <img src="docs/prototype/pages/7._painel_da_cl_nica_dashboard/screen.png" width="240" alt="Painel da clínica" /> | <img src="docs/prototype/pages/8._gest_o_de_exames_da_cl_nica/screen.png" width="240" alt="Gestão de exames" /> |
 
----
+## Casos de uso
 
-## Contexto do Projeto
+```mermaid
+flowchart LR
+    V(["👤 Visitante"])
+    P(["🧑 Paciente"])
+    G(["🏥 Gestor / Atendente / Admin"])
 
-O Clinics nasceu da necessidade de trazer mais transparência aos custos de saúde em Surubim. Muitas pessoas perdem tempo ligando ou se deslocando até diferentes clínicas para descobrir valores de exames laboratoriais e consultas particulares.
+    subgraph SIS["Sistema Clinics"]
+        direction TB
+        UC01(["UC01 Cadastrar conta (com aceite LGPD)"])
+        UC02(["UC02 Autenticar"])
+        UC03(["UC03 Buscar e comparar exames"])
+        UC04(["UC04 Ver detalhes do exame"])
+        UC05(["UC05 Ver perfil da clínica"])
+        UC07(["UC07 Contatar clínica por WhatsApp"])
+        UC08(["UC08 Ver histórico de preço"])
+        UC09(["UC09 Favoritar exames"])
+        UC10(["UC10 Avaliar clínica"])
+        UC11(["UC11 Gerenciar perfil"])
+        UC12(["UC12 Alterar senha"])
+        UC14(["UC14 Recuperar senha"])
+        UC15(["UC15 Exportar meus dados"])
+        UC16(["UC16 Excluir conta"])
+        UC17(["UC17 Gerir clínica e ofertas"])
+        UC18(["UC18 Gerir contas e permissões (RBAC)"])
+    end
 
-A plataforma centraliza essas informações em um ambiente simples e rápido. O paciente consulta o exame desejado, compara valores, entende o preparo necessário antes da coleta e entra em contato direto com a recepção da clínica via WhatsApp para agendar seu horário.
+    V --> UC01
+    V --> UC02
+    V --> UC03
+    V --> UC04
+    V --> UC05
+    V --> UC07
+    V --> UC08
+    V --> UC14
+    P --> UC09
+    P --> UC10
+    P --> UC11
+    P --> UC12
+    P --> UC15
+    P --> UC16
+    P -. "é um" .-> V
+    G --> UC17
+    G --> UC18
 
----
+    UC09 -. "«include»" .-> UC02
+    UC10 -. "«include»" .-> UC02
+    UC11 -. "«include»" .-> UC02
+    UC12 -. "«include»" .-> UC02
+    UC15 -. "«include»" .-> UC02
+    UC16 -. "«include»" .-> UC02
+    UC17 -. "«include»" .-> UC02
+    UC18 -. "«include»" .-> UC02
+    UC04 -. "«extend»" .-> UC03
+    UC07 -. "«extend»" .-> UC04
+    UC08 -. "«extend»" .-> UC04
+    UC05 -. "«extend»" .-> UC04
+```
 
-## Telas Implementadas
+A especificação, o estado de cada caso de uso e os testes estão em [04 · Casos de uso](https://github.com/MarcioFerreiraL/clinics-backend/blob/develop/docs/04-casos-de-uso.md). O diagrama de classes está em [06 · Arquitetura](https://github.com/MarcioFerreiraL/clinics-backend/blob/develop/docs/06-arquitetura-e-classes.md) e o modelo de dados em [05 · Modelo de dados](https://github.com/MarcioFerreiraL/clinics-backend/blob/develop/docs/05-modelo-de-dados.md).
 
-1. **Autenticação e Acesso**
-   - Alternância entre as ações de entrar e criar conta.
-   - Acesso por número de telefone ou e-mail.
-   - Entrada integrada com conta Google.
-   - Opção de entrada rápida como visitante para pesquisa imediata.
+## Tecnologias
 
-2. **Página Inicial e Busca**
-   - Barra de pesquisa com suporte visual a comando por voz e filtros.
-   - Categorias rápidas de exames: Sangue, Raio-X, Consultas, Cardio e Ultrassom.
-   - Painel com os exames mais buscados da semana na região.
-   - Barra de navegação inferior conectando o fluxo principal.
+| Camada | Tecnologias |
+|---|---|
+| App | Flutter, Dart, Riverpod, GoRouter, Dio, `flutter_secure_storage` (token) |
+| Back-end | Java 25, Spring Boot, Spring Security, JWT, BCrypt |
+| Banco | PostgreSQL com migrações Flyway |
+| Entrega | GitHub Actions, Docker, Cloudflare Tunnel |
 
-3. **Menu Lateral de Navegação**
-   - Resumo do perfil do paciente logado.
-   - Acesso direto para as seções do aplicativo e suporte.
+## Arquitetura
 
-4. **Resultados de Busca e Comparação**
-   - Lista comparativa de clínicas que realizam o exame pesquisado.
-   - Ordenação por menor preço ou melhor nota de avaliação.
-   - Valores destacados com formas de pagamento e prazo de entrega do laudo.
-   - Acesso imediato à conversa no WhatsApp de cada estabelecimento.
+```mermaid
+flowchart LR
+    A[App Flutter] -->|HTTPS + JWT| B[API REST Spring Boot]
+    B --> C[(PostgreSQL)]
+    A -->|link| W[WhatsApp da clínica]
+```
 
-5. **Detalhes e Preparo do Exame**
-   - Orientações de preparo, tempo de jejum e documentos solicitados.
-   - Informações de endereço e horário da clínica selecionada.
-   - Botão de contato no rodapé para início da conversa no WhatsApp com mensagem preenchida.
+O código do app é organizado por funcionalidade:
 
-6. **Ficha Pública da Clínica**
-   - Dados gerais da instituição, nota média e quantidade de exames oferecidos.
-   - Navegação por abas com catálogo de exames, fotos dos consultórios e horários de funcionamento.
-   - Botão para traçar rotas e contato no WhatsApp.
+```
+clinics/lib/
+├── core/       # rede, rotas, tema, armazenamento e recursos do dispositivo
+└── features/   # auth, search, exam, clinic, favorites, profile, settings,
+                # access, admin, myclinic, myexams, splash
+```
 
-7. **Perfil do Usuário**
-   - Informações cadastrais do paciente.
-   - Preferências de notificações e encerramento seguro da sessão.
+## Como executar
 
----
+Pré-requisito: Flutter instalado.
 
-## Tecnologias e Padrões
-
-- Flutter e Dart.
-- Google Fonts com as famílias tipográficas Plus Jakarta Sans e Inter.
-- GoRouter para o gerenciamento declarativo de rotas e parâmetros.
-- Riverpod para suporte ao estado global da aplicação.
-- URL Launcher para a integração direta com o aplicativo do WhatsApp.
-
----
-
-## Como Executar o Projeto
-
-1. Acesse o diretório do aplicativo:
 ```bash
 cd clinics
-```
-
-2. Baixe as dependências do projeto:
-```bash
+cp .env.example .env    # ajuste API_BASE_URL se usar a API local
 flutter pub get
-```
-
-3. Execute a bateria de testes automatizados:
-```bash
-flutter test
-```
-
-4. Inicie o aplicativo em seu dispositivo ou emulador:
-```bash
-cp .env.example .env                       # ajuste a API_BASE_URL (o .env não vai para o Git)
 flutter run --dart-define-from-file=.env
 ```
 
----
+Testes e análise:
 
-## Estrutura de Pastas
+```bash
+flutter analyze
+flutter test
+```
 
-```
-clinics/
-├── lib/
-│   ├── core/
-│   │   ├── router/
-│   │   ├── theme/
-│   │   └── utils/
-│   ├── features/
-│   │   ├── auth/
-│   │   ├── search/
-│   │   ├── exam/
-│   │   ├── clinic/
-│   │   └── profile/
-│   └── main.dart
-└── test/
-    └── widget_test.dart
-```
+Para rodar a API na sua máquina, siga o README do [back-end](https://github.com/MarcioFerreiraL/clinics-backend). A assinatura e a publicação do APK estão em [`docs/DISTRIBUICAO.md`](docs/DISTRIBUICAO.md).
