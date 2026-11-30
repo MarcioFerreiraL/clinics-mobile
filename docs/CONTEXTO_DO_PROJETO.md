@@ -80,7 +80,7 @@ Regras gerais: dupla, tema original, código no **GitHub público**, **muitos co
 
 Importante: login e cadastro devolvem só um **resumo** do usuário; o perfil completo (CPF, e-mail, nascimento, foto) vem de `GET /me`.
 
-**Busca por nomes populares (RN39):** tabela `exam_type_aliases` (~190 apelidos, ex.: "colesterol" para Lipidograma, "esteira" para Teste Ergométrico). Casa por apelido dentro de frases maiores. **Limitação conhecida:** termos genéricos + específicos se somam ("ecografia da barriga" devolve 7 ofertas).
+**Busca:** olha só o nome do exame, ignorando caixa e acentos (a busca por nomes populares foi removida na migração V16).
 
 **Banco:** 10 tabelas (+ `flyway_schema_history`), migrações **V1 a V9** (V7 CPF, V8 clínicas de demonstração de Surubim com nomes alterados de propósito, V9 apelidos). Seed: 6 clínicas (Clínica Santa Mariazinha, Laboratório São Zezinho, Bioclínica Diagnóstikos, Centro Médico Surubinzinho, Policlínica do Agrestão, Cardiocentro Surubim), bairros Centro, São José, Santa Rita, Bairro Novo e Cohab, 18 tipos de exame, 31 ofertas.
 
@@ -205,4 +205,5 @@ curl -s https://api.github.com/repos/MarcioFerreiraL/clinics-backend/actions/run
 - **2026-10-13** · Correções: perfil não mostrava CPF/e-mail/nascimento (resumo do login e `fromJson` sem CPF), requisições sem limite de tempo; cards de exame refeitos (local de atendimento, ilustração no preço, botão "Ver mais").
 - **2026-10-15** · Domínio fora do ar (Cloudflare 530/1033). Diagnóstico: API e VPS ok; túnel rejeitado com "Invalid tunnel secret" desde 13/10 ~19h UTC. Resolvido: o usuário gerou o token novo no painel e ele foi gravado em `/etc/cloudflared/token` (4 conexões registradas, domínio 200). Se o token novo foi colado em chat, considerar renová-lo.
 - **2026-10-19** · Site com QR codes por versão (Android → `/download/clinics.apk`, iPhone/web → `/app/`) e modo apresentação em tela cheia (`/#apresentar`). SVGs gerados offline em `static/qr-*.svg`.
+- **2026-10-27** · Back-end reescrito mais simples na branch `refactor/backend-simples` (ainda não mesclada nem publicada): pacotes por funcionalidade (`user`, `catalog`, `engagement`, `clinicadmin`, `common`) com controller + service, entidades e repositórios Spring Data JPA (escolha do Márcio); sem DTOs intermediários nem ArchUnit; de 100 para 35 arquivos Java. Mesmo contrato da API: 178 testes passando e 69 respostas reais idênticas às do antigo, painel do gestor incluído. Código anterior na branch `legado` e na tag `legado-2026-10-27` (só locais).
 - **Próximo:** secrets do keystore no GitHub, build novo no celular, decidir APK 64 bits, atualizar docs antigas e preparar a apresentação.
