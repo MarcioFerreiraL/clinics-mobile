@@ -3,13 +3,11 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/loading_view.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/whatsapp_helper.dart';
 import '../../../../core/widgets/error_view.dart';
-import '../../../search/domain/money.dart';
 import '../../data/clinic_repository.dart';
 import '../../domain/clinic_detail.dart';
 import '../../domain/operating_hours.dart';
